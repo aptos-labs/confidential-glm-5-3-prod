@@ -1,4 +1,4 @@
-cvm-version: 0.11.0
+cvm-version: 0.14.19
 shim:
   upstream-container: vllm
   upstream-port: 8000
@@ -27,6 +27,8 @@ cvm-network:
 cpus: 32
 memory: 262144
 gpus: 8
+security:
+  allow-unencrypted-nvlink: true
 models:
 - name: glm-5.3
   repo: zai-org/GLM-5.3@935644c05e76fc198714f4cca449fd8b970ff6d7
@@ -56,7 +58,6 @@ containers:
   - --enable-auto-tool-choice
   - --max-model-len=1048576
   - --enable-prefix-caching
-  - --scheduling-policy=priority
   - --enable-prompt-tokens-details
   - --enable-request-id-headers
   - --gpu-memory-utilization=0.92
